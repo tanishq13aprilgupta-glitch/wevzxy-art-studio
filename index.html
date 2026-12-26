@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEVZXY ART STUDIO — 3D Luxury Hardcopy Art</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand serif" id="brandTitle">WEVZXY ART STUDIO</div>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="filterTab('Wishlist')">&#10084;&#65039; <span id="wishCount" class="badge">0</span></button>
+      <button class="icon-btn" onclick="toggleCart(true)">&#128722; Cart <span id="cartCount" class="badge">0</span></button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="hero-pill" id="heroTagline">Hand-Signed Originals • Insured India Shipping</div>
+      <h1>Collect Original <span>3D Framed</span> Fine Art</h1>
+      <p>Every piece is hand-painted and shipped safely as a physical hardcopy straight to your doorstep. Inspect in 3D, pick your frame, and order directly via Instagram DM.</p>
+      <div class="cta-row">
+        <a href="#gallery" class="btn gold">Explore Artworks</a>
+        <a href="#commission" class="btn">Custom Portrait</a>
+      </div>
+    </div>
+    <div class="hero-3d-stage">
+      <div class="float-frame" id="heroFrame1"></div>
+      <div class="float-frame right" id="heroFrame2"></div>
+    </div>
+  </header>
+
+  <section class="section" id="gallery">
+    <div class="sec-head">
+      <h2>Curated Hardcopy Collection</h2>
+      <select id="sortSel" class="sort-sel" onchange="renderGallery()">
+        <option value="featured">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="toolbar">
+      <input id="searchInput" class="search-in" type="text" placeholder="Search paintings, charcoal, canvas..." oninput="renderGallery()" />
+      <div class="tabs" id="catTabs">
+        <button class="tab active" onclick="filterTab('All', this)">All</button>
+        <button class="tab" onclick="filterTab('Canvas Paintings', this)">Canvas Paintings</button>
+        <button class="tab" onclick="filterTab('Charcoal & Sketches', this)">Charcoal &amp; Sketches</button>
+        <button class="tab" onclick="filterTab('Abstract', this)">Abstract</button>
+        <button class="tab" onclick="filterTab('Portraits', this)">Portraits</button>
+        <button class="tab" onclick="filterTab('Wishlist', this)">&#10084;&#65039; Saved</button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <section class="section" id="commission">
+    <div class="glass-box">
+      <h2>Commission a Custom Hardcopy Artwork</h2>
+      <p style="color:var(--muted);font-size:13.5px;margin-top:4px;">Want a custom portrait or personalized canvas? Select your size &amp; medium to get an instant estimate.</p>
+      <div class="comm-grid">
+        <label>Paper / Canvas Size
+          <select id="commSize" onchange="updateCommPrice()">
+            <option value="1499">A4 (8.3" x 11.7")</option>
+            <option value="2499">A3 (11.7" x 16.5")</option>
+            <option value="3999" selected>18" x 24" Gallery Size</option>
+            <option value="5999">24" x 36" Large Statement</option>
+          </select>
+        </label>
+        <label>Art Medium
+          <select id="commMedium" onchange="updateCommPrice()">
+            <option value="0">Charcoal / Graphite Sketch</option>
+            <option value="900">Acrylic on Canvas (+₹900)</option>
+            <option value="1600">Oil Painting (+₹1,600)</option>
+          </select>
+        </label>
+        <label>Estimated Price
+          <div id="commPrice" class="price" style="padding-top:6px;">₹3,999</div>
+        </label>
+      </div>
+      <button class="btn gold" onclick="bookCommission()">Book Custom Art on Instagram DM</button>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="glass-box dm-hub">
+      <h2>Love an Artwork? Let's Connect!</h2>
+      <p>Have a question about framing, shipping, or custom orders? Tap below to jump straight into my Instagram DM.</p>
+      <div class="cta-row" style="justify-content:center;">
+        <a href="https://ig.me/m/wevzxy" target="_blank" rel="noopener" class="btn gold">DM @wevzxy on Instagram</a>
+        <a href="https://instagram.com/wevzxy" target="_blank" rel="noopener" class="btn">Visit Instagram Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>&copy; 2026 WEVZXY ART STUDIO • Original Hardcopy Art • Insured Packaging Across India</footer>
+
+  <!-- 3D INSPECTOR MODAL -->
+  <div id="inspModal" class="modal">
+    <div class="modal-box">
+      <button class="close-x" onclick="closeInspector()">&times;</button>
+      <div class="insp-grid">
+        <div class="insp-stage">
+          <div id="inspFrame" class="insp-frame"></div>
+          <div style="position:absolute;bottom:6px;font-size:11px;color:var(--muted);">Drag / Move on painting for 3D tilt</div>
+        </div>
+        <div>
+          <h2 id="inspTitle" style="margin-bottom:4px;">Title</h2>
+          <p id="inspMeta" style="font-size:12.5px;color:var(--muted);margin-bottom:8px;"></p>
+          <p id="inspDesc" style="font-size:13.5px;margin-bottom:12px;"></p>
+          <div style="font-size:12px;color:var(--gold);font-weight:700;">Choose 3D Frame Style:</div>
+          <div class="frame-pills" id="framePills"></div>
+          <div class="price-row">
+            <span id="inspPrice" class="price">₹0</span>
+            <span id="inspMrp" class="mrp"></span>
+          </div>
+          <p style="font-size:11.5px;color:var(--muted);margin-bottom:14px;">Includes signed Certificate of Authenticity &amp; bubble-wrapped hardcopy box shipping.</p>
+          <div class="cta-row">
+            <button class="btn gold" id="inspAddBtn">Add to Cart</button>
+            <button class="btn" id="inspDmBtn">Buy via Instagram DM</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPING CART & CHECKOUT DRAWER -->
+  <aside id="cartDrawer" class="drawer">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3>Your Art Cart</h3>
+        <button class="close-x" style="position:static;" onclick="toggleCart(false)">&times;</button>
+      </div>
+      <div id="cartItems"></div>
+      <div id="cartSummary" style="margin-top:12px;font-size:13.5px;line-height:1.7;"></div>
+
+      <div class="form-col" id="checkoutForm">
+        <h4 style="color:var(--gold);margin-top:6px;">Delivery Details</h4>
+        <input id="chkName" type="text" placeholder="Full Name *" />
+        <input id="chkPhone" type="tel" placeholder="Mobile / WhatsApp Number *" />
+        <textarea id="chkAddr" rows="2" placeholder="Full House / Street Address *"></textarea>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input id="chkCity" type="text" placeholder="City *" />
+          <input id="chkPin" type="text" placeholder="PIN Code *" />
+        </div>
+        <select id="chkPay">
+          <option value="UPI via Instagram DM">Payment: UPI via Instagram DM</option>
+          <option value="Bank Transfer via DM">Payment: Bank Transfer via DM</option>
+        </select>
+        <button class="btn gold" style="width:100%;margin-top:4px;" onclick="placeOrderDM()">Place Order via Instagram DM</button>
+      </div>
+      <div id="dmFallback" style="display:none;margin-top:12px;padding:12px;border:1px solid var(--gold);border-radius:10px;font-size:12.5px;">
+        <strong>Order Copied!</strong> Just Paste &amp; Send in DM:<br/><br/>
+        <a href="https://ig.me/m/wevzxy" target="_blank" rel="noopener" class="btn gold" style="width:100%;margin-bottom:6px;">Open DM (@wevzxy)</a>
+        <a href="https://instagram.com/wevzxy" target="_blank" rel="noopener" class="btn" style="width:100%;">Open Profile (@wevzxy)</a>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script src="artworks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
